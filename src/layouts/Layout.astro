@@ -1,0 +1,177 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Dulce Recetario", description = "Descubre las mejores recetas de pastelería paso a paso" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="min-h-screen bg-gradient-to-br from-bakery-cream via-bakery-pink/10 to-bakery-cream font-inter">
+		<!-- Header -->
+		<header class="sticky top-0 z-50 bg-bakery-cream/90 backdrop-blur-md border-b border-bakery-pink/30 shadow-sm">
+			<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex justify-between items-center h-16">
+					<div class="flex items-center space-x-2">
+						<span class="text-2xl">🧁</span>
+						<h1 class="text-2xl font-dancing font-bold text-bakery-coral">Dulce Recetario</h1>
+					</div>
+					
+					<div class="hidden md:flex items-center space-x-6">
+						<a href="/" class="text-bakery-dark hover:text-bakery-coral transition-colors duration-200 font-medium">
+							Inicio
+						</a>
+						<a href="/recetas" class="text-bakery-dark hover:text-bakery-coral transition-colors duration-200 font-medium">
+							Recetas
+						</a>
+						<a href="/sobre-mi" class="text-bakery-dark hover:text-bakery-coral transition-colors duration-200 font-medium">
+							Sobre Mí
+						</a>
+					</div>
+					
+					<!-- Mobile menu button -->
+					<button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-bakery-dark hover:text-bakery-coral hover:bg-bakery-pink/20 transition-colors duration-200">
+						<svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+						</svg>
+						<svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+						</svg>
+					</button>
+				</div>
+				
+				<!-- Mobile menu -->
+				<div id="mobile-menu" class="md:hidden hidden bg-bakery-cream/95 backdrop-blur-md border-t border-bakery-pink/30">
+					<div class="px-2 pt-2 pb-3 space-y-1">
+						<a href="/" class="block px-3 py-2 rounded-md text-bakery-dark hover:text-bakery-coral hover:bg-bakery-pink/20 transition-colors duration-200 font-medium">
+							🏠 Inicio
+						</a>
+						<a href="/recetas" class="block px-3 py-2 rounded-md text-bakery-dark hover:text-bakery-coral hover:bg-bakery-pink/20 transition-colors duration-200 font-medium">
+							🍰 Recetas
+						</a>
+						<a href="/sobre-mi" class="block px-3 py-2 rounded-md text-bakery-dark hover:text-bakery-coral hover:bg-bakery-pink/20 transition-colors duration-200 font-medium">
+							👩‍🍳 Sobre Mí
+						</a>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<!-- Main Content -->
+		<main class="flex-1">
+			<slot />
+		</main>
+
+		<!-- Footer -->
+		<footer class="bg-bakery-cream/80 border-t border-bakery-pink/30 mt-20">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+					<div>
+						<div class="flex items-center space-x-2 mb-4">
+							<span class="text-2xl">🧁</span>
+							<h3 class="text-xl font-dancing font-bold text-bakery-coral">Dulce Recetario</h3>
+						</div>
+						<p class="text-bakery-dark/70 leading-relaxed">
+							Descubre el mundo de la pastelería con nuestras recetas fáciles y deliciosas. 
+							Desde galletas hasta tortas elaboradas, te acompañamos paso a paso.
+						</p>
+					</div>
+					
+					<div>
+						<h4 class="font-semibold text-bakery-dark mb-4">Recetas Populares</h4>
+						<ul class="space-y-2 text-bakery-dark/70">
+							<li><a href="/recetas/galletas-chocolate" class="hover:text-bakery-coral transition-colors">Galletas de Chocolate</a></li>
+							<li><a href="/recetas/torta-vainilla" class="hover:text-bakery-coral transition-colors">Torta de Vainilla</a></li>
+							<li><a href="/recetas/muffins-arandanos" class="hover:text-bakery-coral transition-colors">Muffins de Arándanos</a></li>
+							<li><a href="/recetas/cupcakes-red-velvet" class="hover:text-bakery-coral transition-colors">Cupcakes Red Velvet</a></li>
+						</ul>
+					</div>
+					
+					<div>
+						<h4 class="font-semibold text-bakery-dark mb-4">Síguenos</h4>
+						<div class="flex space-x-4">
+							<a href="#" class="text-bakery-dark/50 hover:text-bakery-coral transition-colors">
+								<span class="text-2xl">📸</span>
+							</a>
+							<a href="#" class="text-bakery-dark/50 hover:text-bakery-coral transition-colors">
+								<span class="text-2xl">📺</span>
+							</a>
+							<a href="#" class="text-bakery-dark/50 hover:text-bakery-coral transition-colors">
+								<span class="text-2xl">💌</span>
+							</a>
+						</div>
+					</div>
+				</div>
+				
+				<div class="border-t border-bakery-pink/30 pt-8 mt-8 text-center text-bakery-dark/70">
+					<p>&copy; 2024 Dulce Recetario. Hecho con ❤️ y mucha harina.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	.font-dancing {
+		font-family: 'Dancing Script', cursive;
+	}
+	
+	.font-inter {
+		font-family: 'Inter', sans-serif;
+	}
+</style>
+
+<script>
+	// Mobile menu functionality
+	document.addEventListener('DOMContentLoaded', function() {
+		const mobileMenuButton = document.getElementById('mobile-menu-button');
+		const mobileMenu = document.getElementById('mobile-menu');
+		const menuIcon = document.getElementById('menu-icon');
+		const closeIcon = document.getElementById('close-icon');
+
+		if (mobileMenuButton && mobileMenu && menuIcon && closeIcon) {
+			mobileMenuButton.addEventListener('click', function() {
+				// Toggle menu visibility
+				mobileMenu.classList.toggle('hidden');
+				
+				// Toggle icons
+				menuIcon.classList.toggle('hidden');
+				closeIcon.classList.toggle('hidden');
+			});
+
+			// Close menu when clicking on a link
+			const mobileLinks = mobileMenu.querySelectorAll('a');
+			mobileLinks.forEach(link => {
+				link.addEventListener('click', function() {
+					mobileMenu.classList.add('hidden');
+					menuIcon.classList.remove('hidden');
+					closeIcon.classList.add('hidden');
+				});
+			});
+
+			// Close menu when clicking outside
+			document.addEventListener('click', function(event) {
+				if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+					mobileMenu.classList.add('hidden');
+					menuIcon.classList.remove('hidden');
+					closeIcon.classList.add('hidden');
+				}
+			});
+		}
+	});
+</script>

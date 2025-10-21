@@ -1,0 +1,297 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { recipes } from '../data/recipes';
+
+// Obtener categorías únicas
+const categories = [...new Set(recipes.map(recipe => recipe.category))];
+
+// Obtener recetas por categoría
+const recipesByCategory = categories.map(category => ({
+  name: category,
+  count: recipes.filter(recipe => recipe.category === category).length,
+  recipes: recipes.filter(recipe => recipe.category === category)
+}));
+
+// Iconos para cada categoría
+const categoryIcons = {
+  'Galletas': '🍪',
+  'Tortas': '🎂',
+  'Muffins': '🧁',
+  'Cupcakes': '🧁',
+  'Brownies': '🍫',
+  'Cheesecakes': '🍰',
+  'Alfajores': '🥮'
+};
+---
+
+<Layout 
+  title="Todas las Recetas - Dulce Recetario"
+  description="Explora todas nuestras categorías de recetas de pastelería. Desde galletas hasta elaboradas tartas."
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-r from-bakery-dark to-bakery-coral text-white">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+      <div class="text-center">
+        <h1 class="text-5xl font-bold mb-4 font-dancing text-white">🍰 Todas las Recetas</h1>
+        <p class="text-xl text-white/95 max-w-2xl mx-auto leading-relaxed">
+          Descubre nuestra colección completa de recetas organizadas por categorías. 
+          Más de <span class="font-bold">{recipes.length} recetas</span> esperándote.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="bg-bakery-cream py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="text-3xl font-bold text-bakery-coral mb-2">{recipes.length}</div>
+          <div class="text-bakery-dark font-medium">Total Recetas</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="text-3xl font-bold text-bakery-coral mb-2">{categories.length}</div>
+          <div class="text-bakery-dark font-medium">Categorías</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="text-3xl font-bold text-bakery-coral mb-2">4.9</div>
+          <div class="text-bakery-dark font-medium">Rating Promedio</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md">
+          <div class="text-3xl font-bold text-bakery-coral mb-2">25k+</div>
+          <div class="text-bakery-dark font-medium">Usuarios Activos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="bg-white sticky top-16 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <!-- Search Box -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input 
+            type="text"
+            placeholder="Buscar recetas..."
+            class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-bakery-coral focus:outline-none transition-colors"
+            id="searchInput"
+          />
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex gap-2 flex-wrap">
+          <button 
+            class="category-filter px-4 py-2 rounded-full font-medium bg-bakery-coral text-white shadow-md transition-colors" 
+            data-category="all"
+          >
+            Todas ({recipes.length})
+          </button>
+          {categories.map(category => (
+            <button 
+              class="category-filter px-4 py-2 rounded-full font-medium bg-gray-100 text-bakery-dark hover:bg-bakery-pink/20 hover:text-bakery-coral transition-colors"
+              data-category={category}
+            >
+              {categoryIcons[category] || '🍽️'} {category} ({recipesByCategory.find(c => c.name === category)?.count})
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories Overview -->
+  <section class="py-16 bg-gradient-to-br from-bakery-cream/50 to-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- Categories Grid -->
+      {recipesByCategory.map((category, index) => (
+        <div class="mb-16 category-section" data-category={category.name}>
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-bold text-bakery-dark font-dancing flex items-center gap-3">
+              <span class="text-4xl">{categoryIcons[category.name] || '🍽️'}</span>
+              {category.name}
+              <span class="text-lg text-bakery-dark/80 font-normal">({category.count} recetas)</span>
+            </h2>
+            <button 
+              class="text-bakery-coral hover:text-bakery-dark font-medium flex items-center gap-2 transition-colors"
+              onclick={`toggleCategory('${category.name}')`}
+            >
+              <span class="category-toggle-text">Ocultar</span>
+              <svg class="w-5 h-5 category-toggle-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6 category-recipes justify-items-center">
+            {category.recipes.map((recipe) => (
+              <div class="recipe-card w-full max-w-sm" data-title={recipe.title.toLowerCase()}>
+                <VideoCard
+                  title={recipe.title}
+                  description={recipe.description}
+                  thumbnail={recipe.thumbnail}
+                  slug={recipe.slug}
+                  difficulty={recipe.difficulty}
+                  duration={recipe.duration}
+                  category={recipe.category}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- No Results Message -->
+  <div id="noResults" class="hidden py-16 text-center bg-white rounded-lg mx-4 mb-8">
+    <div class="text-6xl mb-4">🔍</div>
+    <h3 class="text-2xl font-bold text-bakery-dark mb-2">No encontramos recetas</h3>
+    <p class="text-bakery-dark">Intenta con otra búsqueda o selecciona una categoría diferente</p>
+  </div>
+
+  <!-- Call to Action -->
+  <section class="py-16 bg-gradient-to-r from-bakery-dark to-bakery-coral text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold mb-6 font-dancing text-white">¿No encuentras lo que buscas?</h2>
+      <p class="text-xl mb-8 text-white/95 leading-relaxed">
+        Contáctanos y sugiérenos qué receta te gustaría ver en nuestro sitio. 
+        <span class="font-semibold">¡Siempre estamos creando contenido nuevo!</span>
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/sobre-mi" 
+          class="bg-white text-bakery-coral px-8 py-3 rounded-full font-bold hover:bg-bakery-cream transition-colors shadow-lg"
+        >
+          💌 Contáctanos
+        </a>
+        <a 
+          href="/" 
+          class="border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-bakery-coral transition-colors"
+        >
+          🏠 Volver al Inicio
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Search functionality
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilters = document.querySelectorAll('.category-filter');
+  const recipeCards = document.querySelectorAll('.recipe-card');
+  const categorySections = document.querySelectorAll('.category-section');
+  const noResults = document.getElementById('noResults');
+
+  let currentCategory = 'all';
+  let currentSearch = '';
+
+  // Search input handler
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.toLowerCase();
+      filterRecipes();
+    });
+  }
+
+  // Category filter handlers
+  categoryFilters.forEach(filter => {
+    filter.addEventListener('click', (e) => {
+      // Update active filter
+      categoryFilters.forEach(f => {
+        f.classList.remove('bg-bakery-coral', 'text-white');
+        f.classList.add('bg-gray-100', 'text-bakery-dark');
+      });
+      
+      e.target.classList.remove('bg-gray-100', 'text-bakery-dark');
+      e.target.classList.add('bg-bakery-coral', 'text-white');
+      
+      currentCategory = e.target.dataset.category;
+      filterRecipes();
+    });
+  });
+
+  // Filter recipes function
+  function filterRecipes() {
+    let visibleCount = 0;
+    
+    categorySections.forEach(section => {
+      const sectionCategory = section.dataset.category;
+      let sectionVisible = false;
+      
+      if (currentCategory === 'all' || currentCategory === sectionCategory) {
+        section.style.display = 'block';
+        
+        const cards = section.querySelectorAll('.recipe-card');
+        cards.forEach(card => {
+          const title = card.dataset.title;
+          const matchesSearch = !currentSearch || title.includes(currentSearch);
+          
+          if (matchesSearch) {
+            card.style.display = 'block';
+            visibleCount++;
+            sectionVisible = true;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        
+        if (!sectionVisible) {
+          section.style.display = 'none';
+        }
+      } else {
+        section.style.display = 'none';
+      }
+    });
+    
+    // Show/hide no results message
+    if (visibleCount === 0) {
+      noResults?.classList.remove('hidden');
+    } else {
+      noResults?.classList.add('hidden');
+    }
+  }
+
+  // Category toggle functionality
+  window.toggleCategory = function(categoryName) {
+    const section = document.querySelector(`[data-category="${categoryName}"]`);
+    const recipes = section?.querySelector('.category-recipes');
+    const toggleText = section?.querySelector('.category-toggle-text');
+    const toggleIcon = section?.querySelector('.category-toggle-icon');
+    
+    if (recipes && toggleText && toggleIcon) {
+      if (recipes.style.display === 'none') {
+        recipes.style.display = 'grid';
+        toggleText.textContent = 'Ocultar';
+        toggleIcon.style.transform = 'rotate(0deg)';
+      } else {
+        recipes.style.display = 'none';
+        toggleText.textContent = 'Mostrar';
+        toggleIcon.style.transform = 'rotate(180deg)';
+      }
+    }
+  };
+</script>
+
+<style>
+  .category-recipes {
+    transition: all 0.3s ease;
+  }
+  
+  .category-toggle-icon {
+    transition: transform 0.3s ease;
+  }
+  
+  .recipe-card {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  .recipe-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

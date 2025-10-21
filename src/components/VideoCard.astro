@@ -1,0 +1,94 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  thumbnail: string;
+  slug: string;
+  difficulty: 'fácil' | 'intermedio' | 'avanzado';
+  duration: string;
+  category: string;
+}
+
+const { title, description, thumbnail, slug, difficulty, duration, category } = Astro.props;
+
+const getDifficultyColor = (diff: string) => {
+  switch(diff) {
+    case 'fácil': return 'bg-bakery-cream text-bakery-dark border border-bakery-pink/30';
+    case 'intermedio': return 'bg-bakery-pink/20 text-bakery-dark border border-bakery-pink';
+    case 'avanzado': return 'bg-bakery-coral/20 text-bakery-dark border border-bakery-coral';
+    default: return 'bg-bakery-cream text-bakery-dark border border-bakery-pink/30';
+  }
+};
+---
+
+<article class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+  <!-- Image Container -->
+  <div class="relative aspect-video bg-gray-200 overflow-hidden group">
+    <img 
+      src={thumbnail} 
+      alt={title}
+      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+      <span class="bg-bakery-cream/90 backdrop-blur px-3 py-1 rounded-full text-sm font-medium text-bakery-dark flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        {duration}
+      </span>
+      <button class="bg-bakery-cream/90 backdrop-blur p-2 rounded-full hover:bg-bakery-pink hover:text-white transition-colors">
+        <svg class="w-5 h-5 text-bakery-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div class="bg-bakery-cream text-bakery-coral rounded-full p-4 shadow-xl">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Content -->
+  <div class="p-6">
+    <div class="flex items-start justify-between mb-3">
+      <h3 class="text-xl font-bold text-gray-900 leading-tight">{title}</h3>
+    </div>
+    
+    <p class="text-gray-600 text-sm mb-4 line-clamp-2">{description}</p>
+    
+    <div class="flex items-center justify-between">
+      <span class={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(difficulty)}`}>
+        {difficulty}
+      </span>
+      <div class="flex items-center gap-1 text-gray-500 text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <span>{category}</span>
+      </div>
+    </div>
+    
+    <div class="mt-4">
+      <a 
+        href={`/recetas/${slug}`}
+        class="w-full bg-bakery-coral text-white py-2 px-4 rounded-lg font-medium hover:bg-bakery-dark transition-colors text-center block shadow-md"
+      >
+        Ver Receta
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
